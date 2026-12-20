@@ -1,0 +1,16 @@
+[package]
+name = "haxball-api"
+description = "Top-level API facade for the haxball API Rust port"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+haxball-core = { path = "../haxball-core" }
+haxball-utils = { path = "../haxball-utils" }
+haxball-language = { path = "../haxball-language" }
+haxball-network = { path = "../haxball-network" }
+haxball-room = { path = "../haxball-room" }
+haxball-addons = { path = "../haxball-addons" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }

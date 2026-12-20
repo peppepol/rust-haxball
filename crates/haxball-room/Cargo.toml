@@ -1,0 +1,15 @@
+[package]
+name = "haxball-room"
+description = "Room logic (host/client, state, players, events) for the haxball API Rust port"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+haxball-core = { path = "../haxball-core" }
+haxball-utils = { path = "../haxball-utils" }
+haxball-network = { path = "../haxball-network" }
+haxball-addons = { path = "../haxball-addons" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+url = "2"

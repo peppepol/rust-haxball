@@ -1,0 +1,10 @@
+[package]
+name = "haxball-core"
+description = "Core types and constants for the haxball API Rust port"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+thiserror = { workspace = true }
+bitflags = { workspace = true }

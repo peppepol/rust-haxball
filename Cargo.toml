@@ -1,0 +1,26 @@
+[workspace]
+members = [
+    "crates/haxball-core",
+    "crates/haxball-utils",
+    "crates/haxball-language",
+    "crates/haxball-network",
+    "crates/haxball-room",
+    "crates/haxball-addons",
+    "crates/haxball-api",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"
+bytes = "1"
+bitflags = { version = "2", features = ["serde"] }
+rand = "0.8"
+futures = "0.3"
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"

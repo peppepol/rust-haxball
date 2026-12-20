@@ -1,0 +1,9 @@
+[package]
+name = "haxball-language"
+description = "Internationalization and error handling for the haxball API Rust port"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+haxball-core = { path = "../haxball-core" }
+serde = { workspace = true, features = ["derive"] }
