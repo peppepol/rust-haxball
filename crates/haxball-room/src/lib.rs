@@ -1173,41 +1173,6 @@ impl Room {
         Ok(())
     }
 
-    /// Handle an incoming WebRTC signaling message (binary format).
-    async fn handle_signaling_binary(&self, opcode: u8, payload: &[u8]) -> HaxResult<()> {
-        match opcode {
-            OP_SDP => {
-                // Offer received: handled by dispatch_operation via decode_room_offer_frame.
-                // Kept for completeness if called directly.
-                if let Some(peer) = &self.peer {
-                    let room_offer = haxball_network::decode_room_offer_frame(payload)?;
-                    let offer = SessionDescription {
-                        r#type: SdpType::Offer,
-                        sdp: room_offer.description.sdp,
-                    };
-                    let answer = peer.create_answer(&offer).await?;
-                    peer.set_local_description(&answer).await?;
-                    if let Some(net) = &self.network {
-                        let answer_frame = encode_room_answer_frame(
-                            room_offer.peer_id,
-                            &answer,
-                            &room_offer.candidates,
-                        )?;
-                        net.send_bytes(answer_frame).await?;
-                    }
-                }
-            }
-            OP_ICE => {
-                if let Some(peer) = &self.peer {
-                    let (_peer_id, candidate) = haxball_network::decode_room_ice_frame(payload)?;
-                    peer.add_ice_candidate(&candidate).await?;
-                }
-            }
-            _ => {}
-        }
-        Ok(())
-    }
-
     /// Create a WebRTC peer for this room (stub implementation by default).
     pub async fn create_peer(&mut self) -> HaxResult<Arc<dyn WebRtcPeer>> {
         let peer = haxball_network::create_default_peer().await?;

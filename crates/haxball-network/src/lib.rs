@@ -933,7 +933,7 @@ mod tests {
                 .nth(1)
                 .unwrap()
                 .to_string();
-            let mut upstream = TcpStream::connect(target).await.unwrap();
+            let upstream = TcpStream::connect(target).await.unwrap();
             client
                 .write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n")
                 .await
@@ -1014,7 +1014,7 @@ mod tests {
             client.read_exact(&mut port).await.unwrap();
             let target = format!("{host}:{}", u16::from_be_bytes(port));
 
-            let mut upstream = TcpStream::connect(target).await.unwrap();
+            let upstream = TcpStream::connect(target).await.unwrap();
             client
                 .write_all(&[0x05, 0x00, 0x00, 0x01, 127, 0, 0, 1, 0, 0])
                 .await
